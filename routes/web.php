@@ -4,12 +4,25 @@ use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\TwoFactor;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
 Route::get('/', function () {
-    return view('welcome');
+    $users = User::with(['profile'])->get();
+    return view('welcome', ['users' => $users]);
 })->name('home');
+
+Route::get('/create', function () {
+    $user = User::find(1);
+
+    $user->profile()->create(
+        [
+            'handle' => 'first',
+            'bio' => 'This is my profile',
+        ]
+    );
+});
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
