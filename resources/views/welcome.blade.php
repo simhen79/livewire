@@ -27,15 +27,24 @@
         </header>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
-               <livewire:greeter />
+                <div class="flex flex-col mt-3">
+                    <div class="p-3">
+                        <div class="mb-5">
+                            <h2 class="text-2xl">
+                                {{ $user->name }} ({{ $user->profile->handle  }})
+                            </h2>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl">Tasks</h3>
+                        <ul class="text-sm">
+                            @foreach($tasks as $task)
+                                <li class="ml-3 mb-1">{{ $task->title }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
             </main>
-            <div class="flex flex-col mt-3">
-                @foreach($users as $user)
-                    <div>User name: {{ $user->name  }}</div>
-                    <div>Handle: {{ $user->profile->handle  }}</div>
-                    <div>Bio: {{ $user->profile->bio  }}</div>
-                @endforeach
-            </div>
         </div>
 
 

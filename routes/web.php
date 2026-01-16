@@ -9,8 +9,16 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
 Route::get('/', function () {
-    $users = User::with(['profile'])->get();
-    return view('welcome', ['users' => $users]);
+    $user = User::find(1);
+    $tasks = $user->tasks->where('status', 'A');
+    return view('welcome', ['user' => $user, 'tasks' => $tasks]);
+})->name('home');
+
+Route::get('/list', function () {
+    $users = User::with(['profile', 'tasks' => function ($query) {
+        $query->where('status', 'A');
+    }])->get();
+    return view('list', ['users' => $users]);
 })->name('home');
 
 Route::get('/create', function () {
@@ -23,6 +31,8 @@ Route::get('/create', function () {
         ]
     );
 });
+
+Route::view('livewire', 'livewire');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

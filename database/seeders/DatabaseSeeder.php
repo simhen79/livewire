@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Profile;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Database\Factories\TaskFactory;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -20,6 +21,9 @@ class DatabaseSeeder extends Seeder
                 'bio' => fake()->sentence(),
                 'handle' => 'user' . $user->id
             ]);
+
+            $tasks = TaskFactory::times(10)->make();
+            $user->tasks()->saveMany($tasks);
         });
 
 //        User::factory()->create([
